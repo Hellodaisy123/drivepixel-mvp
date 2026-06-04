@@ -1,0 +1,20 @@
+<svg width="640" height="420" viewBox="0 0 640 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="640" height="420" rx="40" fill="#F5F5F4"/>
+  <path d="M112 294C150 238 210 202 292 188C376 174 444 190 526 236" stroke="#D8D8D4" stroke-width="18" stroke-linecap="round"/>
+  <rect x="138" y="116" width="120" height="166" rx="15" transform="rotate(-9 138 116)" fill="white" stroke="#D9D9D6" stroke-width="2"/>
+  <rect x="262" y="88" width="132" height="184" rx="16" fill="white" stroke="#D9D9D6" stroke-width="2"/>
+  <rect x="398" y="126" width="118" height="160" rx="15" transform="rotate(10 398 126)" fill="white" stroke="#D9D9D6" stroke-width="2"/>
+  <rect x="160" y="148" width="78" height="14" rx="7" transform="rotate(-9 160 148)" fill="#262626"/>
+  <rect x="166" y="180" width="82" height="62" rx="12" transform="rotate(-9 166 180)" fill="#DDE8FF"/>
+  <path d="M172 229L225 221L238 252L176 262L172 229Z" fill="#356DFF"/>
+  <rect x="290" y="122" width="76" height="14" rx="7" fill="#262626"/>
+  <rect x="292" y="154" width="72" height="18" rx="9" fill="#E5E5E1"/>
+  <path d="M286 218C296 190 324 177 358 190C380 198 398 217 406 240H276C278 232 281 224 286 218Z" fill="#232323"/>
+  <circle cx="309" cy="244" r="18" fill="#232323"/>
+  <circle cx="376" cy="244" r="18" fill="#232323"/>
+  <rect x="411" y="158" width="74" height="14" rx="7" transform="rotate(10 411 158)" fill="#262626"/>
+  <rect x="407" y="188" width="76" height="56" rx="12" transform="rotate(10 407 188)" fill="#F4D7B1"/>
+  <path d="M428 247L487 258L462 292L412 282L428 247Z" fill="#B98B59"/>
+  <rect x="196" y="309" width="250" height="18" rx="9" fill="#D7D7D2"/>
+  <rect x="238" y="336" width="166" height="14" rx="7" fill="#E1E1DD"/>
+</svg>
