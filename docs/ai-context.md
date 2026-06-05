@@ -76,14 +76,14 @@ These functions are UI-independent and do not call external services.
 
 ## Brand Language Workbench
 
-The project includes a read-only workbench page at `app/brand-language/page.tsx`.
+The project includes a mock interactive workbench page at `app/brand-language/page.tsx`.
 
 The page reads:
 
 - `data/source-audit/aito-m9.sources.example.json`
 - `data/brand-language/aito-m9.example.json`
 
-It displays the hybrid source audit, AI recommendations, human confirmation status, extracted brand language, a copyable generation prompt pack, and mock fidelity evaluation criteria. It must remain mock-only until real search, screenshots, image generation, and persistence are explicitly added.
+It displays the hybrid source audit, AI recommendations, human confirmation status, extracted brand language, a copyable generation prompt pack, and mock fidelity evaluation criteria. Users can approve, cautiously keep pending, or reject sources in front-end state only. It must remain mock-only until real search, screenshots, image generation, and persistence are explicitly added.
 
 ## Brand Safety
 

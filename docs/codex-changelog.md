@@ -2,7 +2,9 @@
 
 ## 2026-06-05
 
-- Added read-only Brand Design Language Workbench page at `app/brand-language/page.tsx`.
+- Added mock human confirmation interactions to the Brand Language Workbench source audit table.
+- Added dynamic source confidence, source decision counts, and non-official source warnings.
+- Added Brand Design Language Workbench page at `app/brand-language/page.tsx`.
 - Added source audit, brand language, prompt pack, and evaluation viewer components.
 - Added source audit utility functions for filtering, grouping, and mock confidence scoring.
 - Added prompt pack builder for material-specific generation prompts.
