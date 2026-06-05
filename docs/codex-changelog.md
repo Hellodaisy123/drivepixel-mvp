@@ -2,6 +2,9 @@
 
 ## 2026-06-05
 
+- Added source audit utility functions for filtering, grouping, and mock confidence scoring.
+- Added prompt pack builder for material-specific generation prompts.
+- Added evaluation helpers for dimensions, review checklist, and mock similarity scoring.
 - Added mock AITO M9 source audit example data.
 - Added mock AITO M9 brand language profile example data.
 - Added example notes for assumptions, limits, and manual review.

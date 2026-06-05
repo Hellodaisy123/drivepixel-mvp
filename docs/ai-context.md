@@ -64,6 +64,16 @@ The repository includes mock AITO M9 examples:
 
 These examples use `mock://` references and are only for local development, schema validation, and UI planning. They must not be treated as real official sources or official design guidance.
 
+## Brand Language Utilities
+
+The extractor now includes pure TypeScript utility modules:
+
+- `lib/brand-language/source-audit.ts`: filters approved, rejected, and pending sources, groups sources by type, and calculates mock source confidence.
+- `lib/brand-language/prompt-pack-builder.ts`: builds material-specific generation prompt packs for `website`, `poster`, `banner`, `h5`, `social_post`, and `offline_print`.
+- `lib/brand-language/evaluation.ts`: exposes evaluation dimensions, review checklist items, and mock similarity scoring.
+
+These functions are UI-independent and do not call external services.
+
 ## Brand Safety
 
 The system must not:
