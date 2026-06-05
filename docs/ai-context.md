@@ -1,0 +1,49 @@
+# AI Context
+
+DrivePixel is an AI-assisted automotive marketing material prototype. The current product direction is to generate structured, editable marketing designs from user prompts, brand language, templates, and mock low-code JSON.
+
+## Current Stage
+
+The product is still in MVP/prototype stage.
+
+Current constraints:
+
+- Use local data and mock outputs.
+- Do not connect real search, screenshot, OCR, image generation, or production AI APIs unless explicitly requested.
+- Keep frontend and document changes scoped and easy to review.
+- Treat generated design output as draft material requiring human review.
+
+## Brand Design Language Extractor
+
+The project now includes a foundational Brand Design Language Extractor module.
+
+Default `source_mode` is `hybrid`.
+
+Supported modes:
+
+- `auto_search`: AI proposes candidate sources and produces a source audit.
+- `user_provided`: user supplies all source files, screenshots, links, and context.
+- `hybrid`: AI proposes sources, user confirms or supplements them, and extraction only uses confirmed evidence.
+
+Hybrid workflow:
+
+1. AI auto-searches candidate materials.
+2. AI outputs a source audit.
+3. User confirms or supplements sources.
+4. AI extracts screenshots and text from confirmed sources.
+5. AI extracts brand design language.
+6. AI translates brand language into generation prompts.
+7. AI evaluates fidelity against confirmed sources.
+
+All conclusions must be traceable to source evidence. Untraceable claims must be labeled as inference and reviewed by the user.
+
+## Brand Safety
+
+The system must not:
+
+- claim output is an official brand guideline or official specification
+- copy official materials as final deliverables
+- impersonate official brands or official channels
+- fabricate official authorization, pricing, financing, awards, configurations, or legal disclaimers
+
+The extractor is intended to help produce better prompts and draft design direction, not to replace official brand or legal approval.
