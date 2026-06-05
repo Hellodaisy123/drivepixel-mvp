@@ -2,6 +2,8 @@
 
 ## 2026-06-05
 
+- Added read-only Brand Design Language Workbench page at `app/brand-language/page.tsx`.
+- Added source audit, brand language, prompt pack, and evaluation viewer components.
 - Added source audit utility functions for filtering, grouping, and mock confidence scoring.
 - Added prompt pack builder for material-specific generation prompts.
 - Added evaluation helpers for dimensions, review checklist, and mock similarity scoring.
