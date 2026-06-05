@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drivepixel.local/schemas/source-audit.schema.json",
+  "title": "Brand Language Source Audit",
+  "description": "Candidate source audit records for the hybrid Brand Design Language Extractor workflow.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["source_mode", "sources"],
+  "properties": {
+    "source_mode": {
+      "type": "string",
+      "enum": ["auto_search", "user_provided", "hybrid"],
+      "default": "hybrid"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/sourceAuditItem"
+      }
+    }
+  },
+  "$defs": {
+    "sourceAuditItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source_id",
+        "title",
+        "url",
+        "source_type",
+        "content_type",
+        "used_for",
+        "reliability",
+        "relevance",
+        "is_long_term_brand_language",
+        "is_temporary_campaign_style",
+        "risk_notes",
+        "ai_recommendation",
+        "human_decision",
+        "human_notes",
+        "captured_at"
+      ],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Stable source identifier used by downstream brand-language conclusions."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Original URL, local file path, or user-upload reference."
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "official_website",
+            "official_model_page",
+            "official_news",
+            "official_social",
+            "official_campaign",
+            "third_party_media",
+            "dealer_material",
+            "user_uploaded",
+            "unknown"
+          ]
+        },
+        "content_type": {
+          "type": "string",
+          "enum": ["webpage", "image", "video_frame", "pdf", "text", "screenshot"]
+        },
+        "used_for": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "enum": [
+              "positioning",
+              "visual_style",
+              "copywriting",
+              "layout",
+              "color",
+              "typography",
+              "image_style",
+              "ai_prompt",
+              "evaluation"
+            ]
+          }
+        },
+        "reliability": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "relevance": {
+          "type": "string",
+          "enum": ["high", "medium", "low"]
+        },
+        "is_long_term_brand_language": {
+          "type": "boolean"
+        },
+        "is_temporary_campaign_style": {
+          "type": "boolean"
+        },
+        "risk_notes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "ai_recommendation": {
+          "type": "string",
+          "enum": ["use", "use_with_caution", "reject"]
+        },
+        "human_decision": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"],
+          "default": "pending"
+        },
+        "human_notes": {
+          "type": "string",
+          "default": ""
+        },
+        "captured_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    }
+  }
+}

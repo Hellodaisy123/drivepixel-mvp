@@ -1,0 +1,386 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://drivepixel.local/schemas/brand-language.schema.json",
+  "title": "Brand Design Language",
+  "description": "Traceable brand design language configuration for DrivePixel prompt generation and low-code design guidance.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "sources",
+    "brand_positioning",
+    "design_keywords",
+    "visual_system",
+    "copywriting_system",
+    "ai_generation_pack",
+    "application_rules",
+    "evaluation"
+  ],
+  "properties": {
+    "meta": {
+      "$ref": "#/$defs/meta"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sourceReference"
+      }
+    },
+    "brand_positioning": {
+      "$ref": "#/$defs/evidenceTextBlock"
+    },
+    "design_keywords": {
+      "$ref": "#/$defs/evidenceStringArray"
+    },
+    "visual_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["color", "layout", "typography", "image", "graphic_elements"],
+      "properties": {
+        "color": {
+          "$ref": "#/$defs/colorSystem"
+        },
+        "layout": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "typography": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "image": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "graphic_elements": {
+          "$ref": "#/$defs/evidenceStringArray"
+        }
+      }
+    },
+    "copywriting_system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tone", "headline_style", "body_style", "cta_style", "restricted_claims"],
+      "properties": {
+        "tone": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "headline_style": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "body_style": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "cta_style": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "restricted_claims": {
+          "$ref": "#/$defs/evidenceStringArray"
+        }
+      }
+    },
+    "ai_generation_pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive_prompt",
+        "negative_prompt",
+        "layout_prompt",
+        "typography_prompt",
+        "image_prompt",
+        "copy_prompt",
+        "adaptation_prompts"
+      ],
+      "properties": {
+        "positive_prompt": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "negative_prompt": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "layout_prompt": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "typography_prompt": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "image_prompt": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "copy_prompt": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        },
+        "adaptation_prompts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/adaptationPrompt"
+          }
+        }
+      }
+    },
+    "application_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["do", "dont", "requires_human_review"],
+      "properties": {
+        "do": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "dont": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "requires_human_review": {
+          "$ref": "#/$defs/evidenceStringArray"
+        }
+      }
+    },
+    "evaluation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "color_similarity",
+        "layout_similarity",
+        "typography_similarity",
+        "image_style_similarity",
+        "copy_tone_similarity",
+        "overall_brand_mood_similarity",
+        "compliance_safety"
+      ],
+      "properties": {
+        "color_similarity": {
+          "$ref": "#/$defs/evaluationMetric"
+        },
+        "layout_similarity": {
+          "$ref": "#/$defs/evaluationMetric"
+        },
+        "typography_similarity": {
+          "$ref": "#/$defs/evaluationMetric"
+        },
+        "image_style_similarity": {
+          "$ref": "#/$defs/evaluationMetric"
+        },
+        "copy_tone_similarity": {
+          "$ref": "#/$defs/evaluationMetric"
+        },
+        "overall_brand_mood_similarity": {
+          "$ref": "#/$defs/evaluationMetric"
+        },
+        "compliance_safety": {
+          "$ref": "#/$defs/evaluationMetric"
+        }
+      }
+    }
+  },
+  "$defs": {
+    "sourceMode": {
+      "type": "string",
+      "enum": ["auto_search", "user_provided", "hybrid"]
+    },
+    "confidenceLevel": {
+      "type": "string",
+      "enum": ["high", "medium", "low"]
+    },
+    "humanReviewStatus": {
+      "type": "string",
+      "enum": ["pending", "approved", "rejected", "needs_review"]
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "brand_name",
+        "version",
+        "source_mode",
+        "confidence_level",
+        "human_review_status",
+        "created_at",
+        "updated_at"
+      ],
+      "properties": {
+        "brand_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_mode": {
+          "$ref": "#/$defs/sourceMode",
+          "default": "hybrid"
+        },
+        "confidence_level": {
+          "$ref": "#/$defs/confidenceLevel"
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/humanReviewStatus",
+          "default": "pending"
+        },
+        "created_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "sourceReference": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source_id", "title", "url", "human_review_status"],
+      "properties": {
+        "source_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/humanReviewStatus"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "evidenceTextBlock": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source_ids", "confidence_level", "human_review_status"],
+      "properties": {
+        "value": {
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "confidence_level": {
+          "$ref": "#/$defs/confidenceLevel"
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/humanReviewStatus"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "evidenceStringArray": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "source_ids", "confidence_level", "human_review_status"],
+      "properties": {
+        "value": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "confidence_level": {
+          "$ref": "#/$defs/confidenceLevel"
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/humanReviewStatus"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "sourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "colorSystem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["primary", "secondary", "accent", "background", "usage_notes"],
+      "properties": {
+        "primary": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "secondary": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "accent": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "background": {
+          "$ref": "#/$defs/evidenceStringArray"
+        },
+        "usage_notes": {
+          "$ref": "#/$defs/evidenceTextBlock"
+        }
+      }
+    },
+    "adaptationPrompt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["target_channel", "prompt", "source_ids", "confidence_level", "human_review_status"],
+      "properties": {
+        "target_channel": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "confidence_level": {
+          "$ref": "#/$defs/confidenceLevel"
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/humanReviewStatus"
+        },
+        "notes": {
+          "type": "string",
+          "default": ""
+        }
+      }
+    },
+    "evaluationMetric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "rationale", "source_ids", "confidence_level", "human_review_status"],
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "rationale": {
+          "type": "string"
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "confidence_level": {
+          "$ref": "#/$defs/confidenceLevel"
+        },
+        "human_review_status": {
+          "$ref": "#/$defs/humanReviewStatus"
+        }
+      }
+    }
+  }
+}

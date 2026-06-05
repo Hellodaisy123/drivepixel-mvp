@@ -2,6 +2,10 @@
 
 ## 2026-06-05
 
+- Added `schemas/source-audit.schema.json` for hybrid candidate source audits.
+- Added `schemas/brand-language.schema.json` for traceable brand design language profiles.
+- Added `lib/brand-language/types.ts` with TypeScript types matching the schema structure.
+- Updated AI context with schema principles and traceability requirements.
 - Added `skills/brand-design-language-extractor/SKILL.md`.
 - Added hybrid brand language extraction workflow documentation.
 - Added source priority, credibility, and human confirmation rules.

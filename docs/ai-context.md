@@ -37,6 +37,23 @@ Hybrid workflow:
 
 All conclusions must be traceable to source evidence. Untraceable claims must be labeled as inference and reviewed by the user.
 
+## Brand Language Schemas
+
+The module includes two structured JSON Schemas:
+
+- `schemas/source-audit.schema.json`: describes candidate source audit records for the hybrid workflow.
+- `schemas/brand-language.schema.json`: describes the final traceable brand design language configuration.
+
+The matching TypeScript types live in `lib/brand-language/types.ts`.
+
+Key schema principles:
+
+- Preserve `source_mode`, `confidence_level`, and `human_review_status`.
+- Attach `source_ids` to every key brand-language conclusion.
+- Separate long-term brand language from temporary campaign style.
+- Keep AI prompt translation traceable to confirmed sources.
+- Keep evaluation as an internal quality signal, not official approval.
+
 ## Brand Safety
 
 The system must not:
