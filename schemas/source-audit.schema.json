@@ -120,7 +120,7 @@
         },
         "human_decision": {
           "type": "string",
-          "enum": ["pending", "approved", "rejected"],
+          "enum": ["pending", "approved", "caution", "rejected"],
           "default": "pending"
         },
         "human_notes": {

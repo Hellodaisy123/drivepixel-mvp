@@ -83,7 +83,7 @@ The page reads:
 - `data/source-audit/aito-m9.sources.example.json`
 - `data/brand-language/aito-m9.example.json`
 
-It displays the hybrid source audit, AI recommendations, human confirmation status, extracted brand language, a copyable generation prompt pack, and mock fidelity evaluation criteria. Users can approve, cautiously keep pending, or reject sources in front-end state only. It must remain mock-only until real search, screenshots, image generation, and persistence are explicitly added.
+It displays the hybrid source audit, AI recommendations, human confirmation status, extracted brand language, a copyable generation prompt pack, and mock fidelity evaluation criteria. Users can mark sources as `pending`, `approved`, `caution`, or `rejected` in front-end state only. A mock "生成品牌语言配置" action is enabled only when at least three sources are approved, then runs a timed front-end workflow before showing the existing mock brand language, prompt pack, and evaluation sections. It must remain mock-only until real search, screenshots, image generation, and persistence are explicitly added.
 
 ## Brand Safety
 

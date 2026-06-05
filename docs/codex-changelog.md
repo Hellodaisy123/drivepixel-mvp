@@ -2,6 +2,10 @@
 
 ## 2026-06-05
 
+- Added top workflow stepper for the Brand Language Workbench.
+- Added four-state source decisions: pending, approved, caution, and rejected.
+- Added mock brand language generation gate and timed workflow status.
+- Updated source audit schema and TypeScript source decision type to include `caution`.
 - Added mock human confirmation interactions to the Brand Language Workbench source audit table.
 - Added dynamic source confidence, source decision counts, and non-official source warnings.
 - Added Brand Design Language Workbench page at `app/brand-language/page.tsx`.

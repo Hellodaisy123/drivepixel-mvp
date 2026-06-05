@@ -34,7 +34,7 @@ export type SourceRelevance = "high" | "medium" | "low";
 
 export type AiSourceRecommendation = "use" | "use_with_caution" | "reject";
 
-export type HumanSourceDecision = "pending" | "approved" | "rejected";
+export type HumanSourceDecision = "pending" | "approved" | "caution" | "rejected";
 
 export type SourceAudit = {
   source_mode: SourceMode;

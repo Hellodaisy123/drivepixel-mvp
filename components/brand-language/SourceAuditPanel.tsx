@@ -22,13 +22,15 @@ const recommendationStyles: Record<SourceAuditItem["ai_recommendation"], string>
 
 const humanDecisionLabels: Record<SourceAuditItem["human_decision"], string> = {
   pending: "待确认",
-  approved: "已确认",
-  rejected: "已拒绝",
+  approved: "批准使用",
+  caution: "谨慎使用",
+  rejected: "拒绝",
 };
 
 const humanDecisionStyles: Record<SourceAuditItem["human_decision"], string> = {
-  pending: "bg-amber-50 text-amber-700 ring-amber-200",
+  pending: "bg-neutral-100 text-neutral-600 ring-neutral-200",
   approved: "bg-emerald-50 text-emerald-700 ring-emerald-200",
+  caution: "bg-amber-50 text-amber-700 ring-amber-200",
   rejected: "bg-rose-50 text-rose-700 ring-rose-200",
 };
 
@@ -60,26 +62,29 @@ export function SourceAuditPanel({ sources, onDecisionChange }: SourceAuditPanel
           </p>
         </div>
 
-        <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-3 xl:grid-cols-6">
           <Metric label="可信度" value={confidence.confidence_level} />
           <Metric label="资料类型" value={`${activeTypeCount} 类`} />
-          <Metric label="已确认" value={`${confidence.approved_count}`} />
+          <Metric label="批准" value={`${confidence.approved_count}`} />
+          <Metric label="谨慎" value={`${confidence.caution_count}`} />
           <Metric label="待确认" value={`${confidence.pending_count}`} />
+          <Metric label="拒绝" value={`${confidence.rejected_count}`} />
         </div>
       </div>
 
       <div className="mt-5 overflow-x-auto">
-        <table className="min-w-[1120px] text-left text-sm">
+        <table className="min-w-[1240px] text-left text-sm">
           <thead>
             <tr className="border-y border-neutral-200 bg-neutral-50 text-xs font-medium text-neutral-500">
               <th className="px-3 py-3">资料</th>
-              <th className="px-3 py-3">类型</th>
-              <th className="px-3 py-3">用途</th>
+              <th className="px-3 py-3">来源类型</th>
+              <th className="px-3 py-3">可用于</th>
               <th className="px-3 py-3">可靠性</th>
               <th className="px-3 py-3">相关性</th>
               <th className="px-3 py-3">AI 建议</th>
-              <th className="px-3 py-3">人工状态</th>
-              <th className="px-3 py-3">人工确认</th>
+              <th className="px-3 py-3">使用边界</th>
+              <th className="px-3 py-3">人工决策</th>
+              <th className="px-3 py-3">操作</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-neutral-100">
@@ -110,12 +115,28 @@ export function SourceAuditPanel({ sources, onDecisionChange }: SourceAuditPanel
                   </span>
                 </td>
                 <td className="px-3 py-4">
+                  <div className="max-w-[220px] space-y-2 text-xs leading-5 text-neutral-600">
+                    <p>
+                      {source.is_long_term_brand_language ? "可参考长期品牌语言" : "不建议沉淀为长期品牌语言"}
+                    </p>
+                    <p>{source.is_temporary_campaign_style ? "偏短期活动/促销风格" : "非明显短期活动风格"}</p>
+                    {source.risk_notes.length > 0 ? <p className="text-neutral-400">{source.risk_notes[0]}</p> : null}
+                  </div>
+                </td>
+                <td className="px-3 py-4">
                   <span className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 ${humanDecisionStyles[source.human_decision]}`}>
                     {humanDecisionLabels[source.human_decision]}
                   </span>
                 </td>
                 <td className="px-3 py-4">
                   <div className="flex flex-wrap gap-2">
+                    <DecisionButton
+                      active={source.human_decision === "pending"}
+                      testId={`source-decision-${source.source_id}-pending`}
+                      label="待确认"
+                      tone="pending"
+                      onClick={() => onDecisionChange(source.source_id, "pending")}
+                    />
                     <DecisionButton
                       active={source.human_decision === "approved"}
                       testId={`source-decision-${source.source_id}-approved`}
@@ -124,11 +145,11 @@ export function SourceAuditPanel({ sources, onDecisionChange }: SourceAuditPanel
                       onClick={() => onDecisionChange(source.source_id, "approved")}
                     />
                     <DecisionButton
-                      active={source.human_decision === "pending"}
-                      testId={`source-decision-${source.source_id}-pending`}
+                      active={source.human_decision === "caution"}
+                      testId={`source-decision-${source.source_id}-caution`}
                       label="谨慎使用"
                       tone="caution"
-                      onClick={() => onDecisionChange(source.source_id, "pending")}
+                      onClick={() => onDecisionChange(source.source_id, "caution")}
                     />
                     <DecisionButton
                       active={source.human_decision === "rejected"}
@@ -166,15 +187,17 @@ function DecisionButton({
   active: boolean;
   testId: string;
   label: string;
-  tone: "approve" | "caution" | "reject";
+  tone: "pending" | "approve" | "caution" | "reject";
   onClick: () => void;
 }) {
   const activeStyles: Record<typeof tone, string> = {
+    pending: "bg-neutral-600 text-white ring-neutral-600",
     approve: "bg-emerald-600 text-white ring-emerald-600",
     caution: "bg-amber-500 text-white ring-amber-500",
     reject: "bg-rose-600 text-white ring-rose-600",
   };
   const inactiveStyles: Record<typeof tone, string> = {
+    pending: "bg-white text-neutral-600 ring-neutral-200 hover:bg-neutral-50",
     approve: "bg-white text-emerald-700 ring-emerald-200 hover:bg-emerald-50",
     caution: "bg-white text-amber-700 ring-amber-200 hover:bg-amber-50",
     reject: "bg-white text-rose-700 ring-rose-200 hover:bg-rose-50",
