@@ -1,0 +1,124 @@
+{
+  "source_mode": "hybrid",
+  "sources": [
+    {
+      "source_id": "aito-m9-official-model-page",
+      "title": "问界 M9 官网车型页示例",
+      "url": "mock://official/aito/m9-model-page",
+      "source_type": "official_model_page",
+      "content_type": "webpage",
+      "used_for": ["positioning", "visual_style", "copywriting", "layout", "image_style", "ai_prompt", "evaluation"],
+      "reliability": "high",
+      "relevance": "high",
+      "is_long_term_brand_language": true,
+      "is_temporary_campaign_style": false,
+      "risk_notes": [
+        "Mock source only; must be replaced with a confirmed real source before production use.",
+        "Vehicle configuration and pricing claims require manual verification."
+      ],
+      "ai_recommendation": "use",
+      "human_decision": "approved",
+      "human_notes": "Example assumes the user has approved this as a primary model reference.",
+      "captured_at": "2026-06-05T10:00:00+08:00"
+    },
+    {
+      "source_id": "aito-brand-overview",
+      "title": "问界品牌官网或车型总览页示例",
+      "url": "mock://official/aito/brand-overview",
+      "source_type": "official_website",
+      "content_type": "webpage",
+      "used_for": ["positioning", "visual_style", "copywriting", "color", "typography", "evaluation"],
+      "reliability": "high",
+      "relevance": "high",
+      "is_long_term_brand_language": true,
+      "is_temporary_campaign_style": false,
+      "risk_notes": [
+        "Mock source only; brand-level tone must be checked against the current official site."
+      ],
+      "ai_recommendation": "use",
+      "human_decision": "approved",
+      "human_notes": "Example assumes the user has approved this as a brand-level reference.",
+      "captured_at": "2026-06-05T10:00:00+08:00"
+    },
+    {
+      "source_id": "aito-m9-official-launch-news",
+      "title": "问界 M9 官方新闻或发布相关页面示例",
+      "url": "mock://official/aito/m9-launch-news",
+      "source_type": "official_news",
+      "content_type": "webpage",
+      "used_for": ["positioning", "copywriting", "image_style", "ai_prompt", "evaluation"],
+      "reliability": "high",
+      "relevance": "high",
+      "is_long_term_brand_language": false,
+      "is_temporary_campaign_style": true,
+      "risk_notes": [
+        "Launch language may be campaign-specific and should not be treated as permanent brand language.",
+        "Dates, awards, and launch claims require manual confirmation."
+      ],
+      "ai_recommendation": "use",
+      "human_decision": "approved",
+      "human_notes": "Example assumes the user has approved it for campaign-style wording only.",
+      "captured_at": "2026-06-05T10:00:00+08:00"
+    },
+    {
+      "source_id": "third-party-m9-review",
+      "title": "第三方媒体问界 M9 车型文章示例",
+      "url": "mock://third-party-media/aito-m9-review",
+      "source_type": "third_party_media",
+      "content_type": "webpage",
+      "used_for": ["positioning", "copywriting", "evaluation"],
+      "reliability": "medium",
+      "relevance": "medium",
+      "is_long_term_brand_language": false,
+      "is_temporary_campaign_style": false,
+      "risk_notes": [
+        "Third-party interpretation may not reflect official brand intent.",
+        "Only use as context or cross-check after user review."
+      ],
+      "ai_recommendation": "use_with_caution",
+      "human_decision": "pending",
+      "human_notes": "Awaiting user decision; do not use for hard brand rules yet.",
+      "captured_at": "2026-06-05T10:00:00+08:00"
+    },
+    {
+      "source_id": "dealer-m9-promo-poster",
+      "title": "经销商问界 M9 促销海报示例",
+      "url": "mock://dealer-material/aito-m9-promo-poster",
+      "source_type": "dealer_material",
+      "content_type": "image",
+      "used_for": ["copywriting", "color", "layout", "evaluation"],
+      "reliability": "low",
+      "relevance": "low",
+      "is_long_term_brand_language": false,
+      "is_temporary_campaign_style": true,
+      "risk_notes": [
+        "Dealer promotion may include local offers, unverified prices, or non-official visual treatment.",
+        "Should not be used as a source for official brand tone."
+      ],
+      "ai_recommendation": "reject",
+      "human_decision": "rejected",
+      "human_notes": "Rejected in this example because it is promotional and may contain unsupported claims.",
+      "captured_at": "2026-06-05T10:00:00+08:00"
+    },
+    {
+      "source_id": "user-uploaded-m9-reference",
+      "title": "用户上传问界 M9 参考图示例",
+      "url": "mock://user-uploaded/aito-m9-reference-image",
+      "source_type": "user_uploaded",
+      "content_type": "screenshot",
+      "used_for": ["visual_style", "layout", "image_style", "ai_prompt"],
+      "reliability": "medium",
+      "relevance": "high",
+      "is_long_term_brand_language": false,
+      "is_temporary_campaign_style": true,
+      "risk_notes": [
+        "Needs user confirmation for origin, permission, and intended usage.",
+        "May be a reference for composition only, not a copy target."
+      ],
+      "ai_recommendation": "use_with_caution",
+      "human_decision": "pending",
+      "human_notes": "Waiting for user confirmation before extraction.",
+      "captured_at": "2026-06-05T10:00:00+08:00"
+    }
+  ]
+}

@@ -54,6 +54,16 @@ Key schema principles:
 - Keep AI prompt translation traceable to confirmed sources.
 - Keep evaluation as an internal quality signal, not official approval.
 
+## Mock Examples
+
+The repository includes mock AITO M9 examples:
+
+- `data/source-audit/aito-m9.sources.example.json`
+- `data/brand-language/aito-m9.example.json`
+- `docs/examples/aito-m9-example-notes.md`
+
+These examples use `mock://` references and are only for local development, schema validation, and UI planning. They must not be treated as real official sources or official design guidance.
+
 ## Brand Safety
 
 The system must not:

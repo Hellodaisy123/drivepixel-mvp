@@ -1,0 +1,289 @@
+{
+  "meta": {
+    "brand_name": "问界 M9",
+    "version": "example-v1",
+    "source_mode": "hybrid",
+    "confidence_level": "medium",
+    "human_review_status": "pending",
+    "created_at": "2026-06-05T10:00:00+08:00",
+    "updated_at": "2026-06-05T10:00:00+08:00",
+    "notes": "Mock example for DrivePixel only. This is not an official AITO or Wenjie brand guideline, design system, or specification."
+  },
+  "sources": [
+    {
+      "source_id": "aito-m9-official-model-page",
+      "title": "问界 M9 官网车型页示例",
+      "url": "mock://official/aito/m9-model-page",
+      "human_review_status": "approved",
+      "notes": "Primary mock source for model positioning, visual direction, and product tone."
+    },
+    {
+      "source_id": "aito-brand-overview",
+      "title": "问界品牌官网或车型总览页示例",
+      "url": "mock://official/aito/brand-overview",
+      "human_review_status": "approved",
+      "notes": "Primary mock source for brand-level design language."
+    },
+    {
+      "source_id": "aito-m9-official-launch-news",
+      "title": "问界 M9 官方新闻或发布相关页面示例",
+      "url": "mock://official/aito/m9-launch-news",
+      "human_review_status": "approved",
+      "notes": "Used only for campaign tone and launch-style language in this example."
+    }
+  ],
+  "brand_positioning": {
+    "value": "高端智能旗舰 SUV，面向家庭出行与商务品质场景，强调智能科技、舒适座舱、安全信任和从容体面。",
+    "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+    "confidence_level": "medium",
+    "human_review_status": "pending",
+    "notes": "Example extraction; requires user review before becoming a reusable rule."
+  },
+  "design_keywords": {
+    "value": ["高端", "家庭", "智能", "舒适", "科技", "旗舰 SUV", "安全", "从容"],
+    "source_ids": ["aito-m9-official-model-page", "aito-brand-overview", "aito-m9-official-launch-news"],
+    "confidence_level": "medium",
+    "human_review_status": "pending",
+    "notes": "Keywords are inferred from mock source roles and should be manually confirmed."
+  },
+  "visual_system": {
+    "color": {
+      "primary": {
+        "value": ["深曜黑", "沉稳深灰", "科技蓝黑"],
+        "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Use as mood direction, not official color tokens."
+      },
+      "secondary": {
+        "value": ["暖米白", "浅雾灰", "香槟金"],
+        "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Suggested support colors for premium and family-friendly pages."
+      },
+      "accent": {
+        "value": ["智能蓝", "柔和金", "高亮白"],
+        "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Accent colors should be used sparingly for CTA, highlights, and technology cues."
+      },
+      "background": {
+        "value": ["深色渐变背景", "低饱和科技光感背景", "浅色高端室内背景"],
+        "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Suitable for premium launch pages, banners, and long-form landing pages."
+      },
+      "usage_notes": {
+        "value": "整体避免过度鲜艳的促销色块，以深色高级背景或浅色宽阔留白承载车辆主视觉，用蓝色或金色做智能与尊贵感提示。",
+        "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Not official usage guidance."
+      }
+    },
+    "layout": {
+      "value": "采用大车图主视觉、宽阔留白、清晰卖点分区和卡片式信息承载。首屏突出车型气场，后续区块按智能、舒适、家庭、安全等主题递进。",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Layout direction for DrivePixel generated marketing drafts."
+    },
+    "typography": {
+      "value": "标题建议使用现代无衬线黑体风格，字重偏中粗，字距保持克制；卖点数字可放大但不要过度电商化；正文保持清晰、稳定、可信。",
+      "source_ids": ["aito-brand-overview", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Typography direction is inferred and needs designer review."
+    },
+    "image": {
+      "value": "车型以大尺寸、高质感、低角度或三分之二角度展示，配合家庭出行、舒适座舱、智能科技光效或城市高端场景。人物应自然、克制，不抢车型主体。",
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Do not copy any official image composition exactly."
+    },
+    "graphic_elements": {
+      "value": ["细线科技光轨", "低透明渐变层", "圆角信息卡", "高级感阴影", "座舱或智能界面抽象纹理"],
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Use as visual vocabulary for generated drafts."
+    }
+  },
+  "copywriting_system": {
+    "tone": {
+      "value": ["稳重", "可信", "高端", "家庭友好", "科技感", "不夸张"],
+      "source_ids": ["aito-brand-overview", "aito-m9-official-model-page"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Avoid aggressive discount tone unless the user provides campaign proof."
+    },
+    "headline_style": {
+      "value": "标题应突出旗舰感、智能体验和家庭价值，如“旗舰智能，舒适全家出行”这类方向；避免使用未经证实的绝对化表述。",
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Example only; final headline must be reviewed."
+    },
+    "body_style": {
+      "value": "正文以利益点解释为主，强调空间、舒适、智能辅助、座舱体验和安全感，句式简洁，避免堆叠参数。",
+      "source_ids": ["aito-m9-official-model-page"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Parameter claims require verified source."
+    },
+    "cta_style": {
+      "value": "CTA 使用清晰行动表达，如“预约体验”“了解车型权益”“预约试驾”，避免制造不真实紧迫感。",
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Campaign urgency must be source-backed."
+    },
+    "restricted_claims": {
+      "value": ["官方认证", "最低价", "全网第一", "限时唯一", "0 风险", "绝对安全", "未经确认的价格或金融权益"],
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Restricted list is a safety-oriented example, not legal advice."
+    }
+  },
+  "ai_generation_pack": {
+    "positive_prompt": {
+      "value": "Generate a premium automotive marketing design for AITO M9, positioned as a high-end intelligent flagship SUV for family and business travel. Use a refined technology-luxury mood, spacious composition, polished vehicle hero image, warm family comfort cues, calm premium copy, deep gradient or bright minimal background, restrained blue and champagne accents, rounded information cards, clear CTA, and trustworthy visual hierarchy.",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Prompt is a DrivePixel draft, not official brand wording."
+    },
+    "negative_prompt": {
+      "value": "Do not copy official campaign images, do not imply official endorsement, do not use unverified prices or financing terms, do not use aggressive discount visuals, avoid messy neon effects, avoid cartoonish vehicle rendering, avoid exaggerated luxury symbols, avoid fake awards, fake badges, or fake certification marks.",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Safety prompt for mock generation."
+    },
+    "layout_prompt": {
+      "value": "Use a large hero vehicle area at the top, with generous negative space and a calm premium rhythm. Place core selling points in rounded cards or clean columns. Let family comfort and intelligent technology sections unfold below the hero, ending with a clear reservation CTA.",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Layout direction can be adapted for banner or mobile long-page formats."
+    },
+    "typography_prompt": {
+      "value": "Use modern sans-serif Chinese typography, medium-bold headlines, controlled line spacing, stable hierarchy, and clear numeric emphasis. Keep text refined and readable rather than loud or discount-driven.",
+      "source_ids": ["aito-brand-overview", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Typeface selection depends on available project fonts."
+    },
+    "image_prompt": {
+      "value": "Show the SUV with premium lighting, clean reflections, and a confident three-quarter angle. Use a warm family or comfortable cabin context without overcrowding. Add subtle intelligent technology light trails or interface-inspired details only as supporting elements.",
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Use user-provided vehicle assets when available."
+    },
+    "copy_prompt": {
+      "value": "Write calm, premium, trustworthy automotive marketing copy. Emphasize flagship SUV, intelligent experience, family comfort, spaciousness, and safe confidence. Avoid unsupported superlatives and unverified offer language.",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Copy is draft language requiring business and compliance review."
+    },
+    "adaptation_prompts": [
+      {
+        "target_channel": "mobile_long_page",
+        "prompt": "Create a mobile long-page with a premium hero section, then divide information into intelligent technology, family comfort, safety trust, reservation CTA, and review reminders.",
+        "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Suitable for DrivePixel landing page preview."
+      },
+      {
+        "target_channel": "banner",
+        "prompt": "Create a wide banner with the vehicle as the dominant subject, one concise flagship headline, two to three refined selling points, and a restrained CTA.",
+        "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+        "confidence_level": "medium",
+        "human_review_status": "pending",
+        "notes": "Keep copy short for banner readability."
+      }
+    ]
+  },
+  "application_rules": {
+    "do": {
+      "value": ["保持高级、克制、可信", "突出旗舰 SUV 和家庭舒适", "使用清晰结构和高质量车辆主视觉", "让科技感服务于真实用车体验"],
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Draft application rules."
+    },
+    "dont": {
+      "value": ["不要声称官方规范", "不要复制官方物料", "不要使用未经确认的金融权益", "不要用低价甩卖风格", "不要伪造官方认证或授权"],
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Safety rules for mock generation."
+    },
+    "requires_human_review": {
+      "value": ["车型配置表述", "价格与权益", "Logo 和官方素材使用权限", "发布页最终文案", "是否采用用户上传参考图"],
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending",
+      "notes": "Review required before production usage."
+    }
+  },
+  "evaluation": {
+    "color_similarity": {
+      "score": 0.74,
+      "rationale": "The draft should use premium deep neutrals, blue-black technology cues, warm light neutrals, and restrained accent colors. Human review question: do the colors feel like a high-end intelligent SUV rather than a generic discount campaign?",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    },
+    "layout_similarity": {
+      "score": 0.72,
+      "rationale": "The layout should preserve a large vehicle hero, generous spacing, and organized feature cards. Human review question: is the hierarchy calm and flagship-like enough for a premium model?",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    },
+    "typography_similarity": {
+      "score": 0.68,
+      "rationale": "Typography should be modern, stable, and readable. Human review question: do headline weight, spacing, and numeric emphasis look premium instead of noisy?",
+      "source_ids": ["aito-brand-overview", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    },
+    "image_style_similarity": {
+      "score": 0.7,
+      "rationale": "Vehicle image treatment should emphasize quality lighting, premium reflections, and family/intelligent context. Human review question: does the image avoid copying official composition while still matching the desired mood?",
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    },
+    "copy_tone_similarity": {
+      "score": 0.76,
+      "rationale": "Copy should be calm, trustworthy, and benefit-led. Human review question: are there unsupported superlatives, fake official claims, or unverified offer statements?",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    },
+    "overall_brand_mood_similarity": {
+      "score": 0.73,
+      "rationale": "Overall mood should balance high-end, family, intelligence, comfort, technology, and flagship SUV confidence. Human review question: does the final material still feel like a premium intelligent family SUV after channel adaptation?",
+      "source_ids": ["aito-m9-official-model-page", "aito-brand-overview", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    },
+    "compliance_safety": {
+      "score": 0.66,
+      "rationale": "The example avoids official-claim language, but production usage still requires checking prices, configuration, logo permission, and campaign claims. Human review question: has every business claim been verified against approved sources?",
+      "source_ids": ["aito-m9-official-model-page", "aito-m9-official-launch-news"],
+      "confidence_level": "medium",
+      "human_review_status": "pending"
+    }
+  }
+}

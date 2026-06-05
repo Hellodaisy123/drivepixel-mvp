@@ -2,6 +2,9 @@
 
 ## 2026-06-05
 
+- Added mock AITO M9 source audit example data.
+- Added mock AITO M9 brand language profile example data.
+- Added example notes for assumptions, limits, and manual review.
 - Added `schemas/source-audit.schema.json` for hybrid candidate source audits.
 - Added `schemas/brand-language.schema.json` for traceable brand design language profiles.
 - Added `lib/brand-language/types.ts` with TypeScript types matching the schema structure.
